@@ -922,8 +922,9 @@
     .fb-contact-text p { color: rgba(255,255,255,0.8); font-size: 0.82rem; }
     .fb-contact-arrow { margin-left: auto; color: rgba(255,255,255,0.6); font-size: 1.2rem; }
     #cove-sleigh {display:none}
-    @media (prefers-reduced-motion:no-preference) {
-      #cove-sleigh:not([hidden]) {display:block;position:fixed;z-index:9999;top:10vh;left:0;width:clamp(245px,40vw,475px);height:auto;pointer-events:none;filter:drop-shadow(0 2px 3px #172d3b80);animation:coveFlight 7s linear .35s both}
+    #fly-santa {position:absolute;right:12px;top:12px;z-index:3;background:#9e2030;color:white;border:1px solid #fff9;border-radius:24px;padding:10px 15px;font:700 15px Lato,sans-serif;cursor:pointer;box-shadow:0 2px 6px #0003}
+    @media screen {
+      #cove-sleigh:not([hidden]) {display:block;position:fixed;z-index:9999;top:clamp(105px,16vh,165px);left:0;width:clamp(295px,52vw,580px);height:auto;pointer-events:none;filter:drop-shadow(0 2px 3px #172d3b80);animation:coveFlight 10s linear .1s both}
       #cove-sleigh .prance {transform-origin:40px 66px;animation:covePrance .38s ease-in-out infinite alternate}
       #cove-sleigh .twinkle {animation:coveTwinkle .55s ease-in-out infinite alternate}
     }
@@ -982,21 +983,31 @@
     <use href="#cove-deer" x="276" y="6" color="#342222"/>
     <use href="#cove-deer" x="375" color="#ff2838"/>
   </svg>
-  <script>
-    (() => {
-      const sleigh = document.getElementById('cove-sleigh');
-      if (new Date().getMonth() !== 11 || matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        sleigh.remove();
-        return;
-      }
-      sleigh.addEventListener('animationend', e => {
-        if (e.animationName === 'coveFlight') sleigh.remove();
-      });
-      sleigh.removeAttribute('hidden');
-    })();
-  </script>
-
   <div class="hero">
+    <button id="fly-santa" type="button" hidden>🎅 Fly Santa</button>
+    <script>
+      (() => {
+        const sleigh = document.getElementById('cove-sleigh');
+        const button = document.getElementById('fly-santa');
+        if (new Date().getMonth() !== 11) return;
+        button.hidden = false;
+        function fly() {
+          sleigh.setAttribute('hidden', '');
+          sleigh.getBoundingClientRect();
+          sleigh.removeAttribute('hidden');
+        }
+        button.addEventListener('click', fly);
+        sleigh.addEventListener('animationend', e => {
+          if (e.animationName === 'coveFlight') sleigh.setAttribute('hidden', '');
+        });
+        window.playHolidayFlight = () => {
+          if (!document.hidden && document.getElementById('page-home').classList.contains('active')
+              && !matchMedia('(prefers-reduced-motion: reduce)').matches) fly();
+        };
+        window.addEventListener('pageshow', window.playHolidayFlight);
+        document.addEventListener('visibilitychange', window.playHolidayFlight);
+      })();
+    </script>
     <img class="hero-img" src="flag.jpg" alt="Paradise Cove flag" />
     <div class="hero-overlay"></div>
     <div class="hero-content">
@@ -1755,6 +1766,7 @@
   function showPage(name) {
     document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
     document.getElementById('page-' + name).classList.add('active');
+    if (name === 'home' && window.playHolidayFlight) window.playHolidayFlight();
     if (name === 'newsletter') {
       backToYears();
     }
