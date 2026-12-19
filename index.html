@@ -921,6 +921,20 @@
     .fb-contact-text h3 { color: white; font-size: 1rem; font-weight: 700; margin-bottom: 0.2rem; }
     .fb-contact-text p { color: rgba(255,255,255,0.8); font-size: 0.82rem; }
     .fb-contact-arrow { margin-left: auto; color: rgba(255,255,255,0.6); font-size: 1.2rem; }
+    #cove-sleigh {display:none}
+    @media (prefers-reduced-motion:no-preference) {
+      #cove-sleigh:not([hidden]) {display:block;position:fixed;z-index:9999;top:10vh;left:0;width:clamp(245px,40vw,475px);height:auto;pointer-events:none;filter:drop-shadow(0 2px 3px #172d3b80);animation:coveFlight 7s linear .35s both}
+      #cove-sleigh .prance {transform-origin:40px 66px;animation:covePrance .38s ease-in-out infinite alternate}
+      #cove-sleigh .twinkle {animation:coveTwinkle .55s ease-in-out infinite alternate}
+    }
+    @keyframes coveFlight {
+      from {transform:translate(-105%,5vh) rotate(-5deg)}
+      40% {transform:translate(calc(40vw - 60%),-2vh) rotate(2deg)}
+      70% {transform:translate(calc(70vw - 30%),2vh) rotate(-3deg)}
+      to {transform:translate(102vw,-6vh) rotate(-7deg)}
+    }
+    @keyframes covePrance {to {transform:rotate(15deg)}}
+    @keyframes coveTwinkle {to {opacity:.3}}
   </style>
 </head>
 <body>
@@ -931,6 +945,57 @@
 
 <!-- HOME PAGE -->
 <div class="page active" id="page-home">
+  <svg id="cove-sleigh" hidden="hidden" aria-hidden="true" focusable="false" viewBox="0 0 480 128" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <g id="cove-deer" stroke="#492918" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M62 37Q45 30 43 13M51 31L37 26M47 23L53 14M60 35L60 18L67 10M60 24L70 21" fill="none" stroke="#f9ce80" stroke-width="4"/>
+        <g stroke-width="6" fill="none">
+          <path d="M25 65L12 78L2 76M48 64L65 70L78 60" stroke="#794122"/>
+          <path class="prance" d="M29 65L18 83L6 88M51 66L65 81L79 79" stroke="#a75c2a"/>
+        </g>
+        <path fill="#b86a35" stroke-width="2" d="M20 55Q7 44 9 55L17 62C14 78 46 80 55 69L68 51Q86 55 85 43L74 40Q65 29 58 39Q45 30 48 40L55 46L46 55Q28 49 20 55Z"/>
+        <path fill="#ffe4ae" stroke="none" d="M52 69L64 48L76 50L67 54L59 68Z"/>
+        <circle cx="68" cy="41" r="2.4"/><circle cx="84" cy="44" r="4" fill="currentColor"/>
+        <path d="M49 51L63 59" stroke="#c51e2c" stroke-width="5"/><circle cx="59" cy="60" r="3.5" fill="#ffd25d"/>
+      </g>
+      <path id="cove-star" d="M0 -8L2 -2L7 0L2 2L0 8L-2 2L-7 0L-2 -2Z" fill="#fff4b2"/>
+    </defs>
+    <g class="twinkle"><use href="#cove-star" x="10" y="100"/><use href="#cove-star" x="43" y="119"/><use href="#cove-star" x="31" y="68"/><use href="#cove-star" x="158" y="112"/><use href="#cove-star" x="285" y="92"/></g>
+    <path d="M151 80Q190 96 234 73Q286 87 333 64Q378 78 432 55" stroke="#ffe092" stroke-width="2.5" fill="none"/>
+    <g stroke-linecap="round" stroke-linejoin="round">
+      <path d="M77 84C36 89 44 53 67 45L59 32L84 37L78 46Q104 61 96 82" fill="#297052" stroke="#143d32" stroke-width="3"/>
+      <path d="M65 46L80 45" stroke="#ffc84d" stroke-width="4"/>
+      <path d="M86 83Q85 47 109 49Q128 50 133 84" fill="#d51e32" stroke="#7d1422" stroke-width="3"/>
+      <circle cx="111" cy="38" r="17" fill="#ffc399"/>
+      <path d="M94 35Q77 46 100 58L110 70Q134 61 128 44Q112 53 102 39Z" fill="white"/>
+      <circle cx="118" cy="36" r="2"/><circle cx="127" cy="41" r="4" fill="#f58065"/>
+      <path d="M93 29Q94 17 78 22Q105 -4 124 27Z" fill="#e32234"/>
+      <path d="M92 30Q105 26 125 29" stroke="white" stroke-width="8"/><circle cx="78" cy="22" r="6" fill="white"/>
+      <path d="M118 63L139 68L150 55" stroke="#d51e32" stroke-width="12" fill="none"/>
+      <path d="M143 59L151 65" stroke="white" stroke-width="6"/><circle cx="152" cy="54" r="7" fill="#206245"/>
+      <path d="M153 55Q185 66 232 72" stroke="#ffdb86" stroke-width="2" fill="none"/>
+      <path d="M80 96L75 108M137 94L143 108M48 109H151Q170 109 168 96" fill="none" stroke="#ffc743" stroke-width="5"/>
+      <path d="M39 66Q60 64 70 75Q121 91 157 72Q172 60 163 59Q158 58 157 65Q161 100 132 100H80Q58 99 53 77Z" fill="#c61930" stroke="#ffd16b" stroke-width="4"/>
+      <use href="#cove-star" x="105" y="90"/>
+    </g>
+    <use href="#cove-deer" x="177" y="14" color="#342222"/>
+    <use href="#cove-deer" x="276" y="6" color="#342222"/>
+    <use href="#cove-deer" x="375" color="#ff2838"/>
+  </svg>
+  <script>
+    (() => {
+      const sleigh = document.getElementById('cove-sleigh');
+      if (new Date().getMonth() !== 11 || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        sleigh.remove();
+        return;
+      }
+      sleigh.addEventListener('animationend', e => {
+        if (e.animationName === 'coveFlight') sleigh.remove();
+      });
+      sleigh.removeAttribute('hidden');
+    })();
+  </script>
+
   <div class="hero">
     <img class="hero-img" src="flag.jpg" alt="Paradise Cove flag" />
     <div class="hero-overlay"></div>
